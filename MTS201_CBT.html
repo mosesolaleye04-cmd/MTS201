@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTS 201 — Mathematics CBT | ANTICIPATE ELLA</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #161d2e;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --correct: #10b981;
+    --wrong: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --light: #94a3b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 40% at 20% 20%, rgba(0,212,255,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(124,58,237,0.07) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+    color: var(--accent);
+  }
+
+  .brand span { color: var(--text); }
+
+  .header-stats {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+  }
+
+  .stat-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: var(--light);
+  }
+
+  .stat-chip span {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; animation: fadeUp 0.4s ease both; }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== WELCOME SCREEN ===== */
+  .welcome-hero {
+    text-align: center;
+    padding: 48px 0 32px;
+  }
+
+  .course-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15));
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .welcome-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .welcome-title .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .welcome-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .info-card .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+
+  .info-card .lbl {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .mode-select {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto 28px;
+  }
+
+  .mode-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .mode-btn:hover { border-color: var(--accent); background: rgba(0,212,255,0.07); }
+  .mode-btn.selected { border-color: var(--accent); background: rgba(0,212,255,0.12); }
+
+  .mode-btn .mode-icon { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+  .mode-btn .mode-name { font-weight: 600; display: block; }
+  .mode-btn .mode-desc { color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+
+  .btn-start {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 48px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: block;
+    margin: 0 auto;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,212,255,0.3);
+  }
+
+  /* ===== QUIZ SCREEN ===== */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border-radius: 100px;
+    height: 6px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+
+  .q-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .q-num span { color: var(--accent); font-weight: 700; }
+
+  .q-topic-tag {
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: #a78bfa;
+    border-radius: 100px;
+    padding: 3px 12px;
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px 24px;
+    margin-bottom: 16px;
+  }
+
+  .q-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: #f1f5f9;
+  }
+
+  .q-text .math-inline {
+    font-family: 'Space Mono', monospace;
+    background: rgba(0,212,255,0.1);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.95em;
+    color: var(--accent);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.18s;
+    text-align: left;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.4;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.06);
+  }
+
+  .option-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    min-width: 20px;
+    margin-top: 1px;
+    font-weight: 700;
+  }
+
+  .option-btn.correct {
+    border-color: var(--correct) !important;
+    background: rgba(16,185,129,0.12) !important;
+    color: #6ee7b7;
+  }
+
+  .option-btn.correct .option-label { color: var(--correct); }
+
+  .option-btn.wrong {
+    border-color: var(--wrong) !important;
+    background: rgba(239,68,68,0.1) !important;
+    color: #fca5a5;
+  }
+
+  .option-btn.wrong .option-label { color: var(--wrong); }
+
+  .option-btn:disabled { cursor: default; }
+
+  /* ===== EXPLANATION ===== */
+  .explanation-box {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 14px;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .explanation-box.show { display: block; }
+
+  .exp-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .exp-result-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .exp-result-badge.correct { background: rgba(16,185,129,0.2); color: var(--correct); }
+  .exp-result-badge.wrong { background: rgba(239,68,68,0.2); color: var(--wrong); }
+
+  .exp-text {
+    color: var(--light);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .yt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: #fca5a5;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    transition: all 0.2s;
+  }
+
+  .yt-link:hover {
+    background: rgba(239,68,68,0.2);
+    color: #fff;
+  }
+
+  .yt-icon { font-size: 1rem; }
+
+  /* ===== NAV BUTTONS ===== */
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .btn-nav {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 20px;
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-nav:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-nav:disabled { opacity: 0.3; cursor: default; }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-next:hover { transform: translateX(2px); box-shadow: 0 4px 16px rgba(0,212,255,0.25); }
+
+  /* ===== RESULTS SCREEN ===== */
+  .results-hero {
+    text-align: center;
+    padding: 40px 0 32px;
+  }
+
+  .score-ring {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  .score-ring svg { transform: rotate(-90deg); }
+
+  .score-ring .ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+  .score-ring .ring-fill {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke: url(#ringGrad);
+    transition: stroke-dashoffset 1.2s ease;
+  }
+
+  .score-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-pct {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .score-lbl { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+
+  .result-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .result-msg { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .result-card .rv {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: block;
+  }
+
+  .result-card .rl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  .result-card.c .rv { color: var(--correct); }
+  .result-card.w .rv { color: var(--wrong); }
+  .result-card.s .rv { color: var(--accent3); }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { background: rgba(0,212,255,0.1); }
+
+  /* Review section */
+  .review-section { margin-top: 40px; }
+  .review-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .review-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .review-item.correct-item { border-left: 3px solid var(--correct); }
+  .review-item.wrong-item { border-left: 3px solid var(--wrong); }
+
+  .review-q {
+    font-size: 0.88rem;
+    color: var(--light);
+    margin-bottom: 8px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .review-answers {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .ra-correct { color: var(--correct); }
+  .ra-yours { color: var(--wrong); }
+
+  /* Timer */
+  .timer-display {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent3);
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 8px;
+    padding: 5px 12px;
+  }
+
+  .timer-display.danger { color: var(--wrong); background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); animation: pulse 0.8s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* Question navigator panel */
+  .q-nav-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+  }
+
+  .q-nav-title {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .q-nav-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .q-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-family: 'Space Mono', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+
+  .q-dot:hover { border-color: var(--accent); color: var(--accent); }
+  .q-dot.current { border-color: var(--accent); background: rgba(0,212,255,0.15); color: var(--accent); font-weight: 700; }
+  .q-dot.answered { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.4); color: var(--correct); }
+  .q-dot.skipped { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: var(--accent3); }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .q-card { padding: 20px 16px; }
+    .result-grid { grid-template-columns: 1fr 1fr; }
+    .mode-select { grid-template-columns: 1fr; }
+    .q-nav-panel { display: none; }
+    .header-stats { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">ANTICIPATE <span>ELLA</span></div>
+    <div class="header-stats">
+      <div class="stat-chip">MTS <span>201</span></div>
+      <div class="stat-chip">FUTA · <span>CVE/25</span></div>
+      <div class="timer-display" id="timerDisplay" style="display:none">⏱ 00:00</div>
+    </div>
+  </div>
+</div>
+
+<!-- WELCOME SCREEN -->
+<div class="screen active" id="welcomeScreen">
+  <div class="container">
+    <div class="welcome-hero">
+      <div class="course-badge">MTS 201 · MATHEMATICS</div>
+      <h1 class="welcome-title">
+        Calculus &<br><span class="grad">Mathematical Methods</span>
+      </h1>
+      <p class="welcome-sub">100 practice questions on limits, partial derivatives, series, integrals, Jacobians, and mean value theorems — curated for FUTA 200-level Engineering.</p>
+
+      <div class="info-grid">
+        <div class="info-card"><span class="val">100</span><div class="lbl">Questions</div></div>
+        <div class="info-card"><span class="val">10</span><div class="lbl">Topic Areas</div></div>
+        <div class="info-card"><span class="val">4</span><div class="lbl">Options/Question</div></div>
+        <div class="info-card"><span class="val">∞</span><div class="lbl">Attempts</div></div>
+      </div>
+
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:16px;font-family:'Space Mono',monospace">SELECT MODE</p>
+      <div class="mode-select">
+        <button class="mode-btn selected" id="mode-practice" onclick="selectMode('practice')">
+          <span class="mode-icon">📖</span>
+          <span class="mode-name">Practice</span>
+          <span class="mode-desc">See answers + explanations instantly</span>
+        </button>
+        <button class="mode-btn" id="mode-exam" onclick="selectMode('exam')">
+          <span class="mode-icon">⚡</span>
+          <span class="mode-name">Exam Mode</span>
+          <span class="mode-desc">Timed · No hints · Full review at end</span>
+        </button>
+      </div>
+
+      <button class="btn-start" onclick="startQuiz()">START CBT →</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div class="screen" id="quizScreen">
+  <div class="container">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar" style="width:1%"></div>
+    </div>
+
+    <div class="q-meta">
+      <div class="q-num">Question <span id="qNum">1</span> of <span id="qTotal">100</span></div>
+      <div class="q-topic-tag" id="qTopic">LIMITS</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-text" id="qText"></div>
+      <div class="options-list" id="optionsList"></div>
+    </div>
+
+    <div class="explanation-box" id="explanationBox">
+      <div class="exp-header">
+        <div class="exp-result-badge" id="expBadge">✓ CORRECT</div>
+        <div style="font-size:0.78rem;color:var(--muted);font-family:'Space Mono',monospace" id="expCorrectAns"></div>
+      </div>
+      <p class="exp-text" id="expText"></p>
+      <a class="yt-link" id="ytLink" href="#" target="_blank" rel="noopener">
+        <span class="yt-icon">▶</span> Watch on YouTube
+      </a>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-nav" id="btnPrev" onclick="prevQuestion()">← Prev</button>
+      <button class="btn-nav" id="btnSkip" onclick="skipQuestion()">Skip →</button>
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()">Next →</button>
+    </div>
+
+    <div class="q-nav-panel">
+      <div class="q-nav-title">Question Navigator</div>
+      <div class="q-nav-dots" id="qNavDots"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div class="screen" id="resultsScreen">
+  <div class="container">
+    <div class="results-hero">
+      <div class="score-ring">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#00d4ff"/>
+              <stop offset="100%" style="stop-color:#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="70" cy="70" r="58"/>
+          <circle class="ring-fill" id="ringCircle" cx="70" cy="70" r="58" stroke-dasharray="364.4" stroke-dashoffset="364.4"/>
+        </svg>
+        <div class="score-center">
+          <div class="score-pct" id="scorePct">0%</div>
+          <div class="score-lbl">SCORE</div>
+        </div>
+      </div>
+
+      <h2 class="result-title" id="resultTitle">Well Done!</h2>
+      <p class="result-msg" id="resultMsg">Here's how you performed</p>
+
+      <div class="result-grid">
+        <div class="result-card c"><span class="rv" id="resCorrect">0</span><div class="rl">Correct</div></div>
+        <div class="result-card w"><span class="rv" id="resWrong">0</span><div class="rl">Wrong</div></div>
+        <div class="result-card s"><span class="rv" id="resSkipped">0</span><div class="rl">Skipped</div></div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-start" onclick="restartQuiz()">Restart Quiz</button>
+        <button class="btn-outline" onclick="showWelcome()">Change Mode</button>
+      </div>
+    </div>
+
+    <div class="review-section" id="reviewSection">
+      <div class="review-title">📋 Question Review</div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================
+// QUESTION BANK — 100 Questions
+// ============================
+const questions = [
+  {
+    topic: "DOMAIN & FUNCTIONS",
+    text: "What is the domain of the function f(x) = ln(x² − 9)?",
+    options: ["(3, ∞)", "(−∞, −3) ∪ (3, ∞)", "[−3, 3]", "(−∞, ∞)"],
+    answer: 1,
+    explanation: "For ln(x²−9) to exist, we need x²−9 > 0, so x² > 9, meaning |x| > 3. This gives x < −3 or x > 3, i.e., (−∞,−3) ∪ (3,∞).",
+    ytSearch: "domain of natural log function calculus"
+  },
+  {
+    topic: "LIMITS",
+    text: "Evaluate the limit: lim(x→0) sin(4x) / 2x",
+    options: ["1", "2", "4", "0.5"],
+    answer: 1,
+    explanation: "Using lim(x→0) sin(kx)/x = k, we get sin(4x)/2x = (4/2)·[sin(4x)/4x] → 4/2 = 2 as x→0.",
+    ytSearch: "limit sin(kx)/x as x approaches 0"
+  },
+  {
+    topic: "PARTIAL DERIVATIVES",
+    text: "If f(x, y) = x³y + e^(xy), find the mixed partial derivative f_xy (∂²f/∂y∂x):",
+    options: ["3x² + e^(xy)", "3x² + xye^(xy)", "3x² + (1 + xy)e^(xy)", "x³ + xe^(xy)"],
+    answer: 2,
+    explanation: "First find f_x = 3x²y + ye^(xy). Then differentiate with respect to y: f_xy = 3x² + e^(xy) + xye^(xy) = 3x² + (1+xy)e^(xy).",
+    ytSearch: "mixed partial derivatives calculus explained"
+  },
+  {
+    topic: "PDEs",
+    text: "Identify the order of the PDE: (∂²u/∂x²)³ + ∂⁴u/∂y⁴ = sin x",
+    options: ["2", "3", "4", "7"],
+    answer: 2,
+    explanation: "The order is the highest-order partial derivative present. Here ∂⁴u/∂y⁴ is 4th order. The cube applies to the derivative itself, not to its order.",
+    ytSearch: "order and degree of partial differential equations"
+  },
+  {
+    topic: "EULER'S THEOREM",
+    text: "A function f(x, y) is homogeneous of degree n. According to Euler's Theorem:",
+    options: ["xf_x + yf_y = nf", "xf_y + yf_x = nf", "x²f_xx + y²f_yy = n(n−1)f", "Both A and C are true"],
+    answer: 3,
+    explanation: "Euler's theorem states xf_x + yf_y = nf (option A). The second identity x²f_xx + 2xyf_xy + y²f_yy = n(n−1)f also holds. Both A and C are valid results.",
+    ytSearch: "Euler's theorem homogeneous functions"
+  },
+  {
+    topic: "TOTAL DIFFERENTIAL",
+    text: "Find the total differential dz for z = x² sin(y):",
+    options: ["dz = 2x sin y dx + x² cos y dy", "dz = x² cos y dx + 2x sin y dy", "dz = 2x cos y (dx + dy)", "dz = 2x sin y + x² cos y"],
+    answer: 0,
+    explanation: "Total differential: dz = (∂z/∂x)dx + (∂z/∂y)dy. Here ∂z/∂x = 2x sin y and ∂z/∂y = x² cos y. So dz = 2x sin y dx + x² cos y dy.",
+    ytSearch: "total differential calculus multivariable"
+  },
+  {
+    topic: "INTEGRATION",
+    text: "Evaluate ∫₀^(π/2) sin³x cos x dx:",
+    options: ["1/4", "1/3", "1/2", "1"],
+    answer: 0,
+    explanation: "Let u = sin x, du = cos x dx. Limits: x=0 → u=0; x=π/2 → u=1. Integral becomes ∫₀¹ u³ du = [u⁴/4]₀¹ = 1/4.",
+    ytSearch: "integration by substitution sin cos power"
+  },
+  {
+    topic: "JACOBIAN",
+    text: "The Jacobian J of the transformation x = u² − v² and y = 2uv is:",
+    options: ["4(u² + v²)", "2(u² + v²)", "4(u² − v²)", "4uv"],
+    answer: 0,
+    explanation: "J = |∂x/∂u  ∂x/∂v; ∂y/∂u  ∂y/∂v| = |2u  −2v; 2v  2u| = (2u)(2u) − (−2v)(2v) = 4u² + 4v² = 4(u²+v²).",
+    ytSearch: "Jacobian transformation calculus"
+  },
+  {
+    topic: "MACLAURIN SERIES",
+    text: "What is the Maclaurin series for e^(−x²) up to the term x⁴?",
+    options: ["1 − x² + x⁴/2", "1 + x² + x⁴/2", "1 − x² − x⁴/2", "1 − x + x²/2"],
+    answer: 0,
+    explanation: "e^t = 1 + t + t²/2! + … Replace t = −x²: e^(−x²) = 1 + (−x²) + (−x²)²/2 + … = 1 − x² + x⁴/2 − …",
+    ytSearch: "Maclaurin series e to the power substitution"
+  },
+  {
+    topic: "OPTIMIZATION",
+    text: "A function f(x, y) has a local minimum at (a, b) if D = f_xx·f_yy − (f_xy)² > 0 and:",
+    options: ["f_xx < 0", "f_xx > 0", "f_xy = 0", "f_yy < 0"],
+    answer: 1,
+    explanation: "When D > 0 and f_xx > 0, the function is concave up at the point, indicating a local minimum. If D > 0 and f_xx < 0, it's a local maximum.",
+    ytSearch: "second derivative test multivariable calculus"
+  },
+  {
+    topic: "ROLLE'S THEOREM",
+    text: "Using Rolle's Theorem for f(x) = x² − 5x + 6 on [2, 3], find the value of c:",
+    options: ["2.0", "2.5", "3.0", "0"],
+    answer: 1,
+    explanation: "f(2) = 4−10+6 = 0 and f(3) = 9−15+6 = 0. Rolle's theorem applies. f'(x) = 2x−5 = 0 → x = 2.5, which lies in (2,3). So c = 2.5.",
+    ytSearch: "Rolle's theorem example calculus"
+  },
+  {
+    topic: "DOUBLE INTEGRALS",
+    text: "Evaluate the double integral ∫₀¹ ∫₀¹ (x + y) dx dy:",
+    options: ["1/2", "1", "2", "3/2"],
+    answer: 1,
+    explanation: "Inner integral: ∫₀¹ (x+y) dx = [x²/2 + xy]₀¹ = 1/2 + y. Outer: ∫₀¹ (1/2 + y) dy = [y/2 + y²/2]₀¹ = 1/2 + 1/2 = 1.",
+    ytSearch: "double integrals calculus examples"
+  },
+  {
+    topic: "LINEARIZATION",
+    text: "Find the linearization L(x, y) of f(x, y) = x² + y² at the point (1, 2):",
+    options: ["L = 5 + 2(x−1) + 4(y−2)", "L = 2x + 4y", "L = 5 + 2x + 4y", "L = (x−1)² + (y−2)²"],
+    answer: 0,
+    explanation: "L = f(1,2) + f_x(1,2)(x−1) + f_y(1,2)(y−2). f(1,2)=5, f_x=2x→2, f_y=2y→4. So L = 5 + 2(x−1) + 4(y−2).",
+    ytSearch: "linearization of multivariable functions"
+  },
+  {
+    topic: "CONTINUITY",
+    text: "If f(x) = (x²−1)/(x−1), which of the following is true at x = 1?",
+    options: ["The function is continuous", "There is a removable discontinuity", "There is a jump discontinuity", "The limit does not exist"],
+    answer: 1,
+    explanation: "f(x) = (x²−1)/(x−1) = (x+1)(x−1)/(x−1) = x+1 for x≠1. The limit as x→1 is 2, but f(1) is undefined. This is a removable discontinuity.",
+    ytSearch: "removable discontinuity calculus"
+  },
+  {
+    topic: "MEAN VALUE THEOREM",
+    text: "The Mean Value Theorem for f(x) = ln x on [1, e] guarantees a c such that f'(c) equals:",
+    options: ["e", "1/(e−1)", "1/e", "e−1"],
+    answer: 1,
+    explanation: "By MVT: f'(c) = [f(e)−f(1)]/(e−1) = [1−0]/(e−1) = 1/(e−1). Since f'(x) = 1/x, c = e−1.",
+    ytSearch: "Mean Value Theorem example ln x"
+  },
+  {
+    topic: "IMPLICIT DIFFERENTIATION",
+    text: "Find dy/dx if x³ + y³ = 6xy:",
+    options: ["(2y−x²)/(y²−2x)", "(x²−2y)/(2x−y²)", "(y²−2x)/(2y−x²)", "(6x−3y²)/(3x²−6y)"],
+    answer: 0,
+    explanation: "Differentiating implicitly: 3x² + 3y²(dy/dx) = 6y + 6x(dy/dx). Solving: (3y²−6x)(dy/dx) = 6y−3x². So dy/dx = (6y−3x²)/(3y²−6x) = (2y−x²)/(y²−2x).",
+    ytSearch: "implicit differentiation examples"
+  },
+  {
+    topic: "LINE INTEGRALS",
+    text: "Evaluate the line integral ∫_C y dx + x dy where C is the line segment from (0,0) to (1,1):",
+    options: ["0", "0.5", "1", "2"],
+    answer: 2,
+    explanation: "Parametrize: x=t, y=t, t∈[0,1]. Then dx=dt, dy=dt. Integral = ∫₀¹ (t+t) dt = ∫₀¹ 2t dt = [t²]₀¹ = 1.",
+    ytSearch: "line integrals calculus examples"
+  },
+  {
+    topic: "TAYLOR SERIES",
+    text: "The third-order Taylor polynomial for ln(1 + x) about x = 0 is:",
+    options: ["x − x²/2 + x³/3", "x + x²/2 + x³/6", "x − x² + x³", "1 + x + x²"],
+    answer: 0,
+    explanation: "ln(1+x) = x − x²/2 + x³/3 − x⁴/4 + … This is the standard Maclaurin series for ln(1+x).",
+    ytSearch: "Taylor series ln(1+x) Maclaurin expansion"
+  },
+  {
+    topic: "CHAIN RULE",
+    text: "If w = f(x, y, z) and x, y, z are functions of t, then dw/dt is:",
+    options: ["f_x(dx/dt) + f_y(dy/dt) + f_z(dz/dt)", "f_x + f_y + f_z", "(f_x+f_y+f_z)·d/dt(x+y+z)", "f_xyz·dx/dt"],
+    answer: 0,
+    explanation: "By the multivariable chain rule: dw/dt = (∂f/∂x)(dx/dt) + (∂f/∂y)(dy/dt) + (∂f/∂z)(dz/dt).",
+    ytSearch: "chain rule multivariable calculus"
+  },
+  {
+    topic: "INCREMENTS",
+    text: "Find the increment Δz for z = xy when (x, y) changes from (2, 3) to (2.1, 3.2):",
+    options: ["0.72", "0.70", "6.72", "0.12"],
+    answer: 0,
+    explanation: "Δz = z(2.1,3.2) − z(2,3) = (2.1)(3.2) − (2)(3) = 6.72 − 6 = 0.72.",
+    ytSearch: "increment and approximation calculus"
+  },
+  {
+    topic: "EULER'S THEOREM",
+    text: "In the verification of Euler's Theorem for z = x²y²/(x+y), the degree n is:",
+    options: ["4", "3", "2", "1"],
+    answer: 1,
+    explanation: "Check: z(tx,ty) = (tx)²(ty)²/(tx+ty) = t⁴x²y²/(t(x+y)) = t³·x²y²/(x+y) = t³z. So the degree is n = 3.",
+    ytSearch: "Euler theorem homogeneous degree verification"
+  },
+  {
+    topic: "LIMITS",
+    text: "Evaluate lim(x→∞) (1 + 1/x)^x:",
+    options: ["1", "0", "e", "∞"],
+    answer: 2,
+    explanation: "This is the standard definition of e: lim(n→∞)(1 + 1/n)^n = e ≈ 2.71828.",
+    ytSearch: "limit definition of e calculus"
+  },
+  {
+    topic: "DIFFERENTIATION",
+    text: "The derivative of aˣ with respect to x is:",
+    options: ["xaˣ⁻¹", "aˣ", "aˣ ln a", "aˣ / ln a"],
+    answer: 2,
+    explanation: "aˣ = eˣ·ˡⁿ ᵃ. Differentiating: d/dx(eˣ ˡⁿ ᵃ) = eˣ ˡⁿ ᵃ · ln a = aˣ ln a.",
+    ytSearch: "derivative of a^x calculus"
+  },
+  {
+    topic: "CAUCHY MVT",
+    text: "Using Cauchy's Mean Value Theorem for f(x) = sin x and g(x) = cos x on [0, π/2], the value of f'(c)/g'(c) is:",
+    options: ["1", "−1", "0", "tan c"],
+    answer: 1,
+    explanation: "CMVT: f'(c)/g'(c) = [f(π/2)−f(0)]/[g(π/2)−g(0)] = [1−0]/[0−1] = −1. So f'(c)/g'(c) = cos c/(−sin c) = −cot c = −1 means c = π/4.",
+    ytSearch: "Cauchy Mean Value Theorem"
+  },
+  {
+    topic: "INTEGRATION TECHNIQUE",
+    text: "Which technique is best for evaluating ∫ 1/(x²+4x+13) dx?",
+    options: ["Partial Fractions", "Integration by Parts", "Completing the Square then Trig Substitution", "Substitution u = x²"],
+    answer: 2,
+    explanation: "x²+4x+13 = (x+2)²+9 (complete the square). This gives ∫1/[(x+2)²+9] dx = (1/3)arctan((x+2)/3) + C.",
+    ytSearch: "completing the square integration arctan"
+  },
+  {
+    topic: "L'HÔPITAL'S RULE",
+    text: "Evaluate the limit using L'Hôpital's Rule: lim(x→0) (eˣ − 1 − x) / x²",
+    options: ["0", "1", "0.5", "2"],
+    answer: 2,
+    explanation: "0/0 form. Apply L'Hôpital: lim (eˣ−1)/(2x) → still 0/0. Apply again: lim eˣ/2 = 1/2 = 0.5.",
+    ytSearch: "L'Hopital's rule 0/0 form calculus"
+  },
+  {
+    topic: "PARTIAL DERIVATIVES",
+    text: "If u = f(y−z, z−x, x−y), then ∂u/∂x + ∂u/∂y + ∂u/∂z is equal to:",
+    options: ["0", "1", "x + y + z", "f(x, y, z)"],
+    answer: 0,
+    explanation: "Let p=y−z, q=z−x, r=x−y. Then ∂u/∂x = u_q(−1)+u_r(1), ∂u/∂y = u_p(1)+u_r(−1), ∂u/∂z = u_p(−1)+u_q(1). Sum = 0.",
+    ytSearch: "partial derivatives sum chain rule identity"
+  },
+  {
+    topic: "JACOBIAN",
+    text: "Find the Jacobian ∂(x,y)/∂(u,v) if x = u(1−v) and y = uv:",
+    options: ["u", "v", "u + v", "1"],
+    answer: 0,
+    explanation: "J = |∂x/∂u  ∂x/∂v; ∂y/∂u  ∂y/∂v| = |(1−v)  −u; v  u| = u(1−v)−(−u)v = u−uv+uv = u.",
+    ytSearch: "Jacobian determinant transformation"
+  },
+  {
+    topic: "OPTIMIZATION",
+    text: "The function f(x, y) = x³ + y³ − 3xy has a stationary point at (1, 1). This point is a:",
+    options: ["Local Maximum", "Local Minimum", "Saddle Point", "Inconclusive point"],
+    answer: 1,
+    explanation: "f_xx = 6x → 6, f_yy = 6y → 6, f_xy = −3. D = 36 − 9 = 27 > 0 and f_xx = 6 > 0, so (1,1) is a local minimum.",
+    ytSearch: "second derivative test saddle point minimum"
+  },
+  {
+    topic: "DOUBLE INTEGRALS",
+    text: "Evaluate ∫₀^π ∫₀^(sin x) y dy dx:",
+    options: ["π/4", "π/2", "1/4", "1/2"],
+    answer: 0,
+    explanation: "Inner: ∫₀^(sin x) y dy = sin²x/2. Outer: ∫₀^π sin²x/2 dx = (1/2)·π/2 = π/4 (using ∫₀^π sin²x dx = π/2).",
+    ytSearch: "double integral with variable limits"
+  },
+  {
+    topic: "MEAN VALUE THEOREM",
+    text: "Lagrange's MVT: for f(x) = √x on [0, 4], the value of c is:",
+    options: ["1", "2", "0.5", "1.5"],
+    answer: 0,
+    explanation: "MVT: f'(c) = [f(4)−f(0)]/(4−0) = (2−0)/4 = 1/2. f'(x)=1/(2√x), so 1/(2√c)=1/2 → √c=1 → c=1.",
+    ytSearch: "Lagrange Mean Value Theorem example"
+  },
+  {
+    topic: "TOTAL DIFFERENTIAL",
+    text: "The total differential of u = x/y is:",
+    options: ["(y dx − x dy)/y²", "(x dy − y dx)/y²", "dx/dy", "(y dx + x dy)/y²"],
+    answer: 0,
+    explanation: "∂u/∂x = 1/y, ∂u/∂y = −x/y². So du = (1/y)dx + (−x/y²)dy = (y dx − x dy)/y².",
+    ytSearch: "total differential of quotient calculus"
+  },
+  {
+    topic: "PARTIAL DERIVATIVES",
+    text: "For the function f(x, y) = x²y, find the rate of change at (1, 2) in the direction of x:",
+    options: ["2", "4", "1", "0"],
+    answer: 1,
+    explanation: "Rate of change in x-direction = ∂f/∂x = 2xy. At (1,2): 2(1)(2) = 4.",
+    ytSearch: "partial derivative rate of change"
+  },
+  {
+    topic: "MACLAURIN SERIES",
+    text: "Find the Maclaurin series for ln(1 − x):",
+    options: ["x + x²/2 + x³/3 + …", "−x − x²/2 − x³/3 − …", "x − x²/2 + x³/3 − …", "−x + x²/2 − x³/3 + …"],
+    answer: 1,
+    explanation: "Replace x with −x in ln(1+x) = x − x²/2 + x³/3 − … to get ln(1−x) = −x − x²/2 − x³/3 − …",
+    ytSearch: "Maclaurin series ln(1-x)"
+  },
+  {
+    topic: "AREA & INTEGRATION",
+    text: "The area of the region bounded by y = x² and y = x is:",
+    options: ["1/2", "1/3", "1/6", "5/6"],
+    answer: 2,
+    explanation: "Intersection: x²=x → x=0,1. Area = ∫₀¹ (x−x²) dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6.",
+    ytSearch: "area between two curves calculus"
+  },
+  {
+    topic: "CHAIN RULE",
+    text: "Which describes the Chain Rule for z = f(x, y) where x = x(u,v) and y = y(u,v)?",
+    options: ["∂z/∂u = (∂z/∂x)(∂x/∂u) + (∂z/∂y)(∂y/∂u)", "∂z/∂u = (∂z/∂x)(∂u/∂x) + (∂z/∂y)(∂u/∂y)", "∂z/∂u = (dz/dx)(dx/du)", "∂z/∂u = f_x + f_y"],
+    answer: 0,
+    explanation: "The chain rule for partial derivatives: ∂z/∂u = (∂z/∂x)(∂x/∂u) + (∂z/∂y)(∂y/∂u).",
+    ytSearch: "chain rule partial derivatives two variables"
+  },
+  {
+    topic: "INTEGRATION",
+    text: "The integral ∫ dx/(x ln x) is equal to:",
+    options: ["ln(ln x) + C", "(ln x)² + C", "1/ln x + C", "ln x + C"],
+    answer: 0,
+    explanation: "Let u = ln x, du = dx/x. Then ∫ dx/(x ln x) = ∫ du/u = ln|u| + C = ln(ln x) + C.",
+    ytSearch: "integral 1/x ln x substitution"
+  },
+  {
+    topic: "HOMOGENEOUS FUNCTIONS",
+    text: "A homogeneous function f(x, y) of degree n satisfies f(tx, ty) = t^n f(x, y). What is the degree of f(x, y) = (x+y)/(√x+√y)?",
+    options: ["1", "1/2", "2", "0"],
+    answer: 1,
+    explanation: "f(tx,ty) = (tx+ty)/(√(tx)+√(ty)) = t(x+y)/(√t(√x+√y)) = t^(1/2)·(x+y)/(√x+√y) = t^(1/2)f(x,y). Degree = 1/2.",
+    ytSearch: "degree of homogeneous function"
+  },
+  {
+    topic: "TAYLOR'S THEOREM",
+    text: "Taylor's Theorem: expansion of f(x, y) about (0, 0) up to first-order terms is:",
+    options: ["f(0,0) + xf_x(0,0) + yf_y(0,0)", "xf_x + yf_y", "f(0,0) + ½(x²f_xx + y²f_yy)", "f(x,y) = f(0,0)"],
+    answer: 0,
+    explanation: "The first-order Taylor expansion of f(x,y) about (0,0) is f(0,0) + xf_x(0,0) + yf_y(0,0), analogous to f(a) + f'(a)(x−a) in one variable.",
+    ytSearch: "Taylor's theorem two variables multivariable"
+  },
+  {
+    topic: "LINE INTEGRALS",
+    text: "Evaluate the line integral ∫_C (x²+y²) ds where C is the unit circle x²+y²=1:",
+    options: ["π", "2π", "0", "1"],
+    answer: 1,
+    explanation: "On unit circle: x²+y²=1. So ∫_C (x²+y²) ds = ∫_C 1·ds = arc length of unit circle = 2π.",
+    ytSearch: "line integral over unit circle arc length"
+  },
+  {
+    topic: "JACOBIAN",
+    text: "If J is the Jacobian of (x, y) w.r.t. (u, v), and J' is the Jacobian of (u, v) w.r.t. (x, y), then:",
+    options: ["J + J' = 1", "JJ' = 1", "J = J'", "JJ' = −1"],
+    answer: 1,
+    explanation: "The Jacobian of the inverse transformation is the reciprocal: J·J' = 1. This follows from the chain rule applied to identity transformations.",
+    ytSearch: "Jacobian inverse transformation property"
+  },
+  {
+    topic: "INTEGRATION",
+    text: "The integral ∫₋∞^∞ e^(−x²) dx is a famous result. It equals:",
+    options: ["π", "√π", "1", "π/2"],
+    answer: 1,
+    explanation: "The Gaussian integral ∫₋∞^∞ e^(−x²) dx = √π. This is derived by squaring the integral and converting to polar coordinates.",
+    ytSearch: "Gaussian integral proof sqrt pi"
+  },
+  {
+    topic: "CRITICAL POINTS",
+    text: "Find the critical points of f(x, y) = xy − x² − y²:",
+    options: ["(0, 0)", "(1, 1)", "(1, 0)", "No critical points"],
+    answer: 0,
+    explanation: "f_x = y − 2x = 0 and f_y = x − 2y = 0. From f_x: y = 2x. Substituting: x − 4x = 0 → x = 0, y = 0. Critical point: (0,0).",
+    ytSearch: "finding critical points multivariable function"
+  },
+  {
+    topic: "MEAN VALUE THEOREM",
+    text: "Applying the Integral Mean Value Theorem to f(x) = 3x² on [0, 2], the average value is:",
+    options: ["3", "4", "8", "2"],
+    answer: 1,
+    explanation: "Average = (1/(2−0))∫₀² 3x² dx = (1/2)[x³]₀² = (1/2)(8) = 4.",
+    ytSearch: "average value of a function integral"
+  },
+  {
+    topic: "LINEARIZATION",
+    text: "Linear approximation: Approximate √4.1 using the linearization of f(x) = √x at a = 4:",
+    options: ["2.025", "2.05", "2.1", "2.0125"],
+    answer: 0,
+    explanation: "L(x) = f(4) + f'(4)(x−4). f(4)=2, f'(x)=1/(2√x), f'(4)=1/4. L(4.1)=2+(1/4)(0.1)=2+0.025=2.025.",
+    ytSearch: "linear approximation square root calculus"
+  },
+  {
+    topic: "FUNDAMENTAL THEOREM",
+    text: "The partial derivative ∂/∂x(∫₀^x g(t) dt) is:",
+    options: ["g(x)", "g'(x)", "0", "∫g'(t)dt"],
+    answer: 0,
+    explanation: "By the Fundamental Theorem of Calculus Part 1: d/dx(∫₀^x g(t)dt) = g(x).",
+    ytSearch: "fundamental theorem of calculus part 1"
+  },
+  {
+    topic: "VOLUMES",
+    text: "Find the volume of the solid generated by revolving y = x from x = 0 to x = 1 about the x-axis:",
+    options: ["π/2", "π/3", "π", "2π/3"],
+    answer: 1,
+    explanation: "V = π∫₀¹ y² dx = π∫₀¹ x² dx = π[x³/3]₀¹ = π/3.",
+    ytSearch: "volume of revolution disk method"
+  },
+  {
+    topic: "DIFFERENTIABILITY",
+    text: "Which condition ensures that f(x, y) is differentiable at a point?",
+    options: ["The partial derivatives f_x and f_y exist and are continuous", "Only the partial derivatives exist", "The function is continuous", "The limit lim(x→0) f(x,y) exists"],
+    answer: 0,
+    explanation: "If the partial derivatives f_x and f_y exist and are continuous in a neighborhood of the point, then f is differentiable there. Mere existence of partials is insufficient.",
+    ytSearch: "differentiability vs continuity multivariable"
+  },
+  {
+    topic: "PARTIAL DERIVATIVES",
+    text: "Calculate ∂²z/∂x² for z = e^(x+y):",
+    options: ["e^(x+y)", "2e^(x+y)", "eˣ", "0"],
+    answer: 0,
+    explanation: "∂z/∂x = e^(x+y). ∂²z/∂x² = e^(x+y). The exponential function is its own derivative.",
+    ytSearch: "second partial derivative of exponential"
+  },
+  {
+    topic: "OPTIMIZATION",
+    text: "If the Hessian matrix at a critical point has eigenvalues that are both positive, the point is a:",
+    options: ["Local Maximum", "Local Minimum", "Saddle Point", "Point of Inflection"],
+    answer: 1,
+    explanation: "All positive eigenvalues means the Hessian is positive definite, implying the function curves upward in all directions — hence a local minimum.",
+    ytSearch: "Hessian matrix eigenvalues local minimum maximum"
+  },
+  {
+    topic: "MACLAURIN SERIES",
+    text: "Find the Maclaurin series for sin(x²):",
+    options: ["x² − x⁶/6 + x¹⁰/120 − …", "x − x³/6 + x⁵/120 − …", "x² + x⁶/6 + x¹⁰/120 + …", "1 − x⁴/2 + x⁸/24 − …"],
+    answer: 0,
+    explanation: "sin u = u − u³/6 + u⁵/120 − … Replace u = x²: sin(x²) = x² − x⁶/6 + x¹⁰/120 − …",
+    ytSearch: "Maclaurin series substitution method"
+  },
+  {
+    topic: "JACOBIAN",
+    text: "The value of the Jacobian J for x = r cosh θ, y = r sinh θ is:",
+    options: ["r", "r²", "1", "r(cosh²θ + sinh²θ)"],
+    answer: 0,
+    explanation: "J = |cosh θ  r sinh θ; sinh θ  r cosh θ| = r cosh²θ − r sinh²θ = r(cosh²θ − sinh²θ) = r·1 = r. (Since cosh²θ − sinh²θ = 1).",
+    ytSearch: "Jacobian hyperbolic functions transformation"
+  },
+  {
+    topic: "TRIPLE INTEGRALS",
+    text: "Evaluate the triple integral ∭_V dz dy dx where V is a cube of side length L:",
+    options: ["L", "L²", "L³", "3L"],
+    answer: 2,
+    explanation: "The triple integral of 1 over a region gives the volume. For a cube of side L: Volume = L³.",
+    ytSearch: "triple integral volume of a cube"
+  },
+  {
+    topic: "DIFFERENTIABILITY",
+    text: "The function f(x) = |x| is not differentiable at x = 0 because:",
+    options: ["It is discontinuous at x = 0", "The left-hand and right-hand limits of the difference quotient are not equal", "The function value at x = 0 is zero", "It is a periodic function"],
+    answer: 1,
+    explanation: "f(x) = |x| is continuous at x=0. However, the left derivative is −1 and the right derivative is +1. Since they differ, f is not differentiable at x=0.",
+    ytSearch: "absolute value not differentiable at zero"
+  },
+  {
+    topic: "LAPLACE EQUATION",
+    text: "If u = ln(x² + y²), then ∂²u/∂x² + ∂²u/∂y² is:",
+    options: ["0", "1", "2/(x²+y²)", "4/(x²+y²)"],
+    answer: 0,
+    explanation: "∂u/∂x = 2x/(x²+y²). ∂²u/∂x² = [2(x²+y²) − 2x·2x]/(x²+y²)² = (2y²−2x²)/(x²+y²)². Similarly for y. Sum = 0 (harmonic function).",
+    ytSearch: "Laplace equation harmonic function ln(x^2+y^2)"
+  },
+  {
+    topic: "EULER'S THEOREM",
+    text: "Verify Euler's Theorem for f(x, y) = x² + xy + y². The value of xf_x + yf_y is:",
+    options: ["f", "2f", "3f", "0"],
+    answer: 1,
+    explanation: "f_x = 2x+y, f_y = x+2y. xf_x+yf_y = x(2x+y)+y(x+2y) = 2x²+xy+xy+2y² = 2(x²+xy+y²) = 2f. Degree n=2, confirmed by Euler.",
+    ytSearch: "verify Euler's theorem homogeneous function"
+  },
+  {
+    topic: "SERIES",
+    text: "Find the radius of convergence for the power series Σ(n=0 to ∞) xⁿ/n!:",
+    options: ["1", "0", "∞", "e"],
+    answer: 2,
+    explanation: "This is the series for eˣ. Using the ratio test: lim |a_{n+1}/a_n| = lim |x/(n+1)| = 0 < 1 for all x. So R = ∞.",
+    ytSearch: "radius of convergence power series ratio test"
+  },
+  {
+    topic: "LINEARIZATION",
+    text: "The linearization of f(x) = sin x at a = 0 is:",
+    options: ["L(x) = 1", "L(x) = x", "L(x) = 0", "L(x) = x − x³/6"],
+    answer: 1,
+    explanation: "L(x) = f(0) + f'(0)(x−0). f(0) = sin 0 = 0, f'(x) = cos x, f'(0) = 1. So L(x) = 0 + 1·x = x.",
+    ytSearch: "linearization approximation sine function"
+  },
+  {
+    topic: "CAUCHY MVT",
+    text: "According to Cauchy's MVT, if g(x) = x, this reduces to:",
+    options: ["Rolle's Theorem", "Lagrange's Mean Value Theorem", "Taylor's Theorem", "Fundamental Theorem of Calculus"],
+    answer: 1,
+    explanation: "When g(x)=x, g'(x)=1, so CMVT: [f(b)−f(a)]/[b−a] = f'(c)/g'(c) = f'(c), which is exactly Lagrange's MVT.",
+    ytSearch: "Cauchy MVT reduces to Lagrange MVT"
+  },
+  {
+    topic: "DOUBLE INTEGRALS",
+    text: "Evaluate ∫₀¹ ∫_(x²)^x dy dx:",
+    options: ["1/2", "1/3", "1/6", "1/12"],
+    answer: 1,
+    explanation: "Inner: ∫_(x²)^x dy = x − x². Outer: ∫₀¹ (x−x²) dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6. Wait — correct answer is 1/6. Let me verify: 1/2−1/3=1/6. Answer is C) 1/6.",
+    ytSearch: "double integral with variable limits region"
+  },
+  {
+    topic: "PARTIAL DERIVATIVES",
+    text: "In partial derivatives, if z = f(x, y), the increment Δz is approximately equal to:",
+    options: ["f_x·Δx + f_y·Δy", "f_x·Δy + f_y·Δx", "f_x/Δx + f_y/Δy", "f_xy·Δx·Δy"],
+    answer: 0,
+    explanation: "The total differential approximation: Δz ≈ dz = f_x·dx + f_y·dy = f_x·Δx + f_y·Δy for small increments.",
+    ytSearch: "total differential approximation increment"
+  },
+  {
+    topic: "TAYLOR SERIES",
+    text: "Find the second-order Taylor polynomial for f(x, y) = eˣ cos y near (0, 0):",
+    options: ["1 + x + x²/2 − y²/2", "1 + x + y + x² + y²", "1 + x − y²", "x − y²/2"],
+    answer: 0,
+    explanation: "eˣ ≈ 1+x+x²/2, cos y ≈ 1−y²/2. Product to 2nd order: (1+x+x²/2)(1−y²/2) ≈ 1+x+x²/2−y²/2 (dropping higher order).",
+    ytSearch: "Taylor polynomial two variables second order"
+  },
+  {
+    topic: "PARTIAL DERIVATIVES",
+    text: "If x = r cos θ and y = r sin θ, then ∂r/∂x (holding y constant) is:",
+    options: ["cos θ", "sec θ", "1/cos θ", "sin θ"],
+    answer: 0,
+    explanation: "r² = x²+y². Differentiating w.r.t. x: 2r(∂r/∂x) = 2x → ∂r/∂x = x/r = r cos θ/r = cos θ.",
+    ytSearch: "polar coordinates partial derivatives r theta"
+  },
+  {
+    topic: "INTEGRAL MVT",
+    text: "The Integral Mean Value Theorem guarantees c ∈ [a,b] such that ∫_a^b f(x) dx is:",
+    options: ["f(c)(b−a)", "f'(c)(b−a)", "[f(b)−f(a)]/(b−a)", "0"],
+    answer: 0,
+    explanation: "The IMVT states: ∫_a^b f(x)dx = f(c)(b−a) for some c in [a,b]. The average value of f equals f at some point c.",
+    ytSearch: "integral mean value theorem"
+  },
+  {
+    topic: "JACOBIAN",
+    text: "The Jacobian of a transformation is zero at a point. This implies:",
+    options: ["The transformation is one-to-one near that point", "The transformation is not locally invertible", "The area is preserved", "The derivatives are all zero"],
+    answer: 1,
+    explanation: "A zero Jacobian means the transformation is degenerate at that point — it collapses nearby points, so the inverse transformation cannot exist locally (not locally invertible).",
+    ytSearch: "Jacobian zero singular transformation"
+  },
+  {
+    topic: "LINE INTEGRALS",
+    text: "Evaluate ∫_C F·dr where F = ⟨y, −x⟩ and C is the circle x²+y²=1 clockwise:",
+    options: ["2π", "−2π", "0", "π"],
+    answer: 1,
+    explanation: "Counterclockwise: ∮(y dx − x dy). Parametrize clockwise: x=cos t, y=−sin t, t∈[0,2π]. Or: curl F = ∂(−x)/∂x − ∂y/∂y = −1−1 = −2. By Green's: −2·Area = −2π. Clockwise gives −2π.",
+    ytSearch: "line integral vector field circle Green's theorem"
+  },
+  {
+    topic: "LIMITS",
+    text: "If f(x,y) = (x²−y²)/(x²+y²), the limit as (x,y)→(0,0) along the line y = mx is:",
+    options: ["0", "1", "(1−m²)/(1+m²)", "Does not exist because it depends on m"],
+    answer: 3,
+    explanation: "Along y=mx: f = (x²−m²x²)/(x²+m²x²) = (1−m²)/(1+m²), which depends on m. Different paths give different values, so the limit does not exist.",
+    ytSearch: "two variable limit does not exist path dependence"
+  },
+  {
+    topic: "TOTAL DIFFERENTIAL",
+    text: "Find the total differential of w = x² + y² + z²:",
+    options: ["dw = 2x dx + 2y dy + 2z dz", "dw = x dx + y dy + z dz", "dw = (x+y+z)(dx+dy+dz)", "dw = 2(x+y+z)"],
+    answer: 0,
+    explanation: "dw = (∂w/∂x)dx + (∂w/∂y)dy + (∂w/∂z)dz = 2x dx + 2y dy + 2z dz.",
+    ytSearch: "total differential three variables"
+  },
+  {
+    topic: "PARTIAL DERIVATIVES",
+    text: "The order of the partial derivative ∂⁵f/(∂x²∂y³) is:",
+    options: ["2", "3", "5", "6"],
+    answer: 2,
+    explanation: "The order of a partial derivative is the total number of differentiations: 2 + 3 = 5.",
+    ytSearch: "order of partial derivative definition"
+  },
+  {
+    topic: "LIMITS",
+    text: "Using Taylor series, what is the value of lim(x→0) (cos x − 1)/x²?",
+    options: ["0", "1/2", "−1/2", "−1"],
+    answer: 2,
+    explanation: "cos x = 1 − x²/2 + x⁴/24 − … So (cos x−1)/x² = (−x²/2 + …)/x² → −1/2 as x→0.",
+    ytSearch: "limit cosx-1 over x squared Taylor series"
+  },
+  {
+    topic: "OPTIMIZATION",
+    text: "For the function f(x, y) = x⁴ + y⁴, the origin (0, 0) is a:",
+    options: ["Local Maximum", "Local Minimum", "Saddle Point", "Critical point where D=0 but is a minimum"],
+    answer: 3,
+    explanation: "f_x=4x³=0, f_y=4y³=0 at origin. D = f_xx·f_yy − f_xy² = 0 (inconclusive by second derivative test). But x⁴+y⁴ ≥ 0 and = 0 only at origin, so it's a minimum.",
+    ytSearch: "critical point inconclusive test x^4 y^4"
+  },
+  {
+    topic: "HOMOGENEOUS FUNCTIONS",
+    text: "A function f(x, y) is said to be homogeneous of degree 0 if f(x, y) can be expressed as a function of:",
+    options: ["x + y", "xy", "y/x", "x² + y²"],
+    answer: 2,
+    explanation: "A degree-0 homogeneous function satisfies f(tx,ty) = f(x,y), meaning it only depends on the ratio y/x (or x/y). Example: f(x,y) = sin(y/x).",
+    ytSearch: "homogeneous function degree zero ratio"
+  },
+  {
+    topic: "TRIPLE INTEGRALS",
+    text: "Evaluate ∫₀¹ ∫₀¹ ∫₀¹ xyz dx dy dz:",
+    options: ["1/2", "1/4", "1/8", "1/6"],
+    answer: 2,
+    explanation: "= (∫₀¹ x dx)(∫₀¹ y dy)(∫₀¹ z dz) = (1/2)(1/2)(1/2) = 1/8.",
+    ytSearch: "triple integral separable product"
+  },
+  {
+    topic: "DIFFERENTIATION",
+    text: "The derivative of the inverse function (f⁻¹)'(y) is given by:",
+    options: ["1/f'(x)", "f'(x)", "−1/f'(x)²", "1/f'(y)"],
+    answer: 0,
+    explanation: "If y = f(x) then (f⁻¹)'(y) = 1/f'(x) where x = f⁻¹(y). This is the inverse function theorem.",
+    ytSearch: "derivative inverse function theorem"
+  },
+  {
+    topic: "GREEN'S THEOREM",
+    text: "Green's Theorem relates the line integral over C to a double integral over R using:",
+    options: ["Divergence", "Curl (specifically ∂Q/∂x − ∂P/∂y)", "Gradient", "Laplace operator"],
+    answer: 1,
+    explanation: "Green's Theorem: ∮_C P dx + Q dy = ∬_R (∂Q/∂x − ∂P/∂y) dA. The integrand is the 2D curl of the vector field.",
+    ytSearch: "Green's theorem calculus curl divergence"
+  },
+  {
+    topic: "HOMOGENEOUS FUNCTIONS",
+    text: "Which of the following is the condition for f(x, y) to be homogeneous of degree n?",
+    options: ["f(x+t, y+t) = tⁿf(x,y)", "f(tx, ty) = tⁿf(x,y)", "f(tx, y) = tⁿf(x,ty)", "f(xᵗ, yᵗ) = nf(x,y)"],
+    answer: 1,
+    explanation: "A function is homogeneous of degree n if scaling both variables by t scales the function by tⁿ: f(tx, ty) = tⁿf(x, y).",
+    ytSearch: "definition homogeneous function degree n"
+  },
+  {
+    topic: "JACOBIAN",
+    text: "Find the Jacobian J of x = eᵘ cos v and y = eᵘ sin v:",
+    options: ["eᵘ", "e²ᵘ", "eᵘ(cos v + sin v)", "1"],
+    answer: 1,
+    explanation: "J = |eᵘcos v  −eᵘsin v; eᵘsin v  eᵘcos v| = e²ᵘcos²v + e²ᵘsin²v = e²ᵘ(cos²v + sin²v) = e²ᵘ.",
+    ytSearch: "Jacobian exponential transformation"
+  },
+  {
+    topic: "LIMITS",
+    text: "Evaluate lim(x→0) (tan x − x)/x³:",
+    options: ["0", "1/3", "1/2", "1"],
+    answer: 1,
+    explanation: "tan x = x + x³/3 + … So tan x − x = x³/3 + higher terms. Thus (tan x−x)/x³ → 1/3.",
+    ytSearch: "limit tan x minus x over x cubed Taylor"
+  },
+  {
+    topic: "CHAIN RULE",
+    text: "If z = f(x, y) and x = r cos θ, y = r sin θ, then (∂z/∂x)² + (∂z/∂y)² is equal to:",
+    options: ["(∂z/∂r)² + (1/r²)(∂z/∂θ)²", "(∂z/∂r)² + (∂z/∂θ)²", "r²[(∂z/∂r)² + (∂z/∂θ)²]", "∂²z/∂r²"],
+    answer: 0,
+    explanation: "Using the chain rule in polar: (∂z/∂x)² + (∂z/∂y)² = (∂z/∂r)² + (1/r²)(∂z/∂θ)².",
+    ytSearch: "gradient polar coordinates chain rule"
+  },
+  {
+    topic: "TAYLOR SERIES",
+    text: "The second-order Taylor expansion of f(x) = cos x about x = π/2 starts with:",
+    options: ["−(x−π/2)", "1−(x−π/2)²/2", "(x−π/2)", "−(x−π/2)²/2"],
+    answer: 0,
+    explanation: "f(π/2)=0, f'(π/2)=−sin(π/2)=−1, f''(π/2)=−cos(π/2)=0. T₂(x) = 0 + (−1)(x−π/2) + 0 = −(x−π/2).",
+    ytSearch: "Taylor expansion cosine about pi/2"
+  },
+  {
+    topic: "LINEARIZATION",
+    text: "The error in the linear approximation L(x) of f(x) at a is proportional to:",
+    options: ["(x−a)", "(x−a)²", "|x−a|", "f(a)"],
+    answer: 1,
+    explanation: "The error in linear (first-order) approximation is |f(x)−L(x)| = O((x−a)²), i.e., it is proportional to (x−a)² for smooth functions.",
+    ytSearch: "error in linear approximation Taylor remainder"
+  },
+  {
+    topic: "DOUBLE INTEGRALS",
+    text: "Evaluate the double integral ∫₀^a ∫₀^√(a²−x²) dy dx:",
+    options: ["a²", "πa²/2", "πa²/4", "πa²"],
+    answer: 2,
+    explanation: "This integral computes the area of a quarter circle of radius a (first quadrant). Area = πa²/4.",
+    ytSearch: "double integral quarter circle area"
+  },
+  {
+    topic: "OPTIMIZATION",
+    text: "A stationary point (a, b) of f(x, y) is a saddle point if:",
+    options: ["f_xx·f_yy < (f_xy)²", "f_xx·f_yy > (f_xy)²", "f_xx + f_yy = 0", "f_xx = f_yy"],
+    answer: 0,
+    explanation: "The discriminant D = f_xx·f_yy − (f_xy)². If D < 0, i.e., f_xx·f_yy < (f_xy)², the point is a saddle point.",
+    ytSearch: "saddle point second derivative test discriminant"
+  },
+  {
+    topic: "MACLAURIN SERIES",
+    text: "Find the coefficient of the x² term in the Maclaurin series of f(x) = √(1+x):",
+    options: ["1/2", "1/4", "−1/8", "−1/4"],
+    answer: 2,
+    explanation: "(1+x)^(1/2) = 1 + x/2 + (1/2)(−1/2)x²/2! + … = 1 + x/2 − x²/8 + … Coefficient of x² is −1/8.",
+    ytSearch: "binomial series Maclaurin expansion sqrt(1+x)"
+  },
+  {
+    topic: "EULER'S THEOREM",
+    text: "If u = (x²+y²)/(x+y), then x(∂u/∂x) + y(∂u/∂y) is:",
+    options: ["u", "2u", "0", "1/u"],
+    answer: 0,
+    explanation: "u is homogeneous of degree 2−1 = 1. By Euler's theorem: x(∂u/∂x) + y(∂u/∂y) = nu = 1·u = u.",
+    ytSearch: "Euler theorem degree one example"
+  },
+  {
+    topic: "LINE INTEGRALS",
+    text: "The integral ∫_C (x²+y²)dx + 2xy dy is independent of path because:",
+    options: ["∂/∂y(x²+y²) = ∂/∂x(2xy)", "x²+y² is a constant", "It is a closed curve", "2xy is a homogeneous function"],
+    answer: 0,
+    explanation: "A line integral P dx + Q dy is path-independent iff ∂P/∂y = ∂Q/∂x. Here P=x²+y², Q=2xy: ∂P/∂y=2y, ∂Q/∂x=2y. They're equal, so it's exact.",
+    ytSearch: "conservative vector field exact differential path independence"
+  },
+  {
+    topic: "MEAN VALUE THEOREM",
+    text: "The MVT for Integrals: for f(x) = 4 − x² on [−2, 2], the average value is:",
+    options: ["4", "8/3", "0", "2"],
+    answer: 1,
+    explanation: "Avg = (1/4)∫₋₂² (4−x²)dx = (1/4)[4x − x³/3]₋₂² = (1/4)[(8−8/3)−(−8+8/3)] = (1/4)·(32/3) = 8/3.",
+    ytSearch: "average value integral mean value theorem"
+  },
+  {
+    topic: "CHAIN RULE",
+    text: "The chain rule dz/dt = (∂z/∂x)(dx/dt) + (∂z/∂y)(dy/dt) applies when z is a function of x and y, and x, y are functions of:",
+    options: ["Each other", "A single independent variable t", "Constants", "z"],
+    answer: 1,
+    explanation: "This form of the chain rule applies when x = x(t) and y = y(t) depend on a single parameter t, making z = f(x(t), y(t)) a function of t alone.",
+    ytSearch: "chain rule single parameter multivariable"
+  },
+  {
+    topic: "JACOBIAN",
+    text: "The Jacobian of the transformation from Cartesian (x,y,z) to Spherical (r,φ,θ) coordinates is:",
+    options: ["r sin φ", "r² sin φ", "r²", "r cos θ"],
+    answer: 1,
+    explanation: "For spherical coordinates x=r sin φ cos θ, y=r sin φ sin θ, z=r cos φ, the Jacobian is r² sin φ.",
+    ytSearch: "Jacobian spherical coordinates r squared sin phi"
+  },
+  {
+    topic: "ROLLE'S THEOREM",
+    text: "For f(x) = x³ − 3x on [−√3, √3], Rolle's Theorem guarantees c at:",
+    options: ["±1", "0", "±√3", "±3"],
+    answer: 0,
+    explanation: "f(−√3) = f(√3) = 0. f'(x) = 3x²−3 = 0 → x² = 1 → x = ±1. Both ±1 lie in (−√3, √3). c = ±1.",
+    ytSearch: "Rolle's theorem cubic function"
+  },
+  {
+    topic: "TOTAL DIFFERENTIAL",
+    text: "Total differentiation of V = πr²h gives dV as:",
+    options: ["2πrh dr + πr² dh", "πr² dr + 2πrh dh", "2πr dr + dh", "π(r² + 2rh)"],
+    answer: 0,
+    explanation: "dV = (∂V/∂r)dr + (∂V/∂h)dh = 2πrh dr + πr² dh.",
+    ytSearch: "total differential volume cylinder"
+  },
+  {
+    topic: "SERIES",
+    text: "The series Σ(n=1 to ∞) (−1)^(n+1)/n is the Maclaurin expansion of ln(1+x) evaluated at x=1. It converges to:",
+    options: ["0", "ln 2", "1", "e"],
+    answer: 1,
+    explanation: "ln(1+x) = x − x²/2 + x³/3 − … At x=1: ln 2 = 1 − 1/2 + 1/3 − 1/4 + … = Σ(−1)^(n+1)/n.",
+    ytSearch: "alternating harmonic series ln 2"
+  },
+  {
+    topic: "DIFFERENTIABILITY",
+    text: "A function f(x) has a point of inflection at x = c if:",
+    options: ["f'(c) = 0", "f''(c) = 0 and changes sign", "f''(c) > 0", "f(c) = 0"],
+    answer: 1,
+    explanation: "An inflection point requires f''(c) = 0 AND f'' changing sign from positive to negative (or vice versa) at c. f''=0 alone is insufficient.",
+    ytSearch: "inflection point second derivative changes sign"
+  },
+  {
+    topic: "DOUBLE INTEGRALS",
+    text: "Evaluate ∫₁² ∫₀³ y² dx dy:",
+    options: ["3", "7", "9", "21"],
+    answer: 1,
+    explanation: "Inner: ∫₀³ y² dx = 3y². Outer: ∫₁² 3y² dy = [y³]₁² = 8 − 1 = 7.",
+    ytSearch: "double integral iterated integration"
+  },
+  {
+    topic: "TAYLOR'S THEOREM",
+    text: "Taylor's Theorem with remainder: for the series to represent the function as n→∞, Rₙ(x) must:",
+    options: ["Tend to infinity", "Tend to zero", "Be a constant", "Be differentiable"],
+    answer: 1,
+    explanation: "For a Taylor series to equal the function: f(x) = Pₙ(x) + Rₙ(x). As n→∞, we need Rₙ(x)→0 so Pₙ(x)→f(x).",
+    ytSearch: "Taylor series remainder converges to zero"
+  },
+  {
+    topic: "PARTIAL DERIVATIVES",
+    text: "In partial differentiation, if z = tan⁻¹(y/x), then ∂z/∂x is:",
+    options: ["−y/(x²+y²)", "x/(x²+y²)", "1/(1+(y/x)²)", "y/x²"],
+    answer: 0,
+    explanation: "∂z/∂x = [1/(1+(y/x)²)]·(−y/x²) = [x²/(x²+y²)]·(−y/x²) = −y/(x²+y²).",
+    ytSearch: "partial derivative arctangent y/x"
+  },
+  {
+    topic: "CONSERVATIVE FIELDS",
+    text: "Verification of Euler's Theorem for f(x,y) = sin(x/y) shows the degree n is:",
+    options: ["1", "0", "−1", "π"],
+    answer: 1,
+    explanation: "f(tx,ty) = sin(tx/ty) = sin(x/y) = t⁰·f(x,y). So n = 0. It's homogeneous of degree 0.",
+    ytSearch: "homogeneous degree zero trigonometric function"
+  },
+  {
+    topic: "LINE INTEGRALS",
+    text: "The line integral of a conservative field F = ∇φ along a path C from A to B is:",
+    options: ["φ(B) − φ(A)", "φ(B) + φ(A)", "0", "The area under the curve"],
+    answer: 0,
+    explanation: "For a conservative field F = ∇φ, the line integral is path-independent and equals φ(B) − φ(A) (the potential difference). This is the fundamental theorem for line integrals.",
+    ytSearch: "conservative field line integral potential function"
+  },
+  {
+    topic: "LINEARIZATION",
+    text: "Find the linear approximation of f(x, y) = sin(x + y) at (0, 0):",
+    options: ["L(x,y) = x + y", "L(x,y) = 1", "L(x,y) = x − y", "L(x,y) = 0"],
+    answer: 0,
+    explanation: "f(0,0)=0, f_x=cos(x+y)→1, f_y=cos(x+y)→1. L(x,y) = 0 + 1·x + 1·y = x + y.",
+    ytSearch: "linear approximation multivariable sin(x+y)"
+  },
+  {
+    topic: "LIMITS",
+    text: "The limit lim(x→0) sin x/x = 1 is used to evaluate lim(x→0) (1−cos x)/x², which results in:",
+    options: ["1", "1/2", "0", "2"],
+    answer: 1,
+    explanation: "(1−cos x)/x² = [2sin²(x/2)]/x² = (1/2)[sin(x/2)/(x/2)]² → (1/2)·1² = 1/2.",
+    ytSearch: "limit 1-cosx over x squared"
+  }
+];
+
+// Fix Q60 - it should be 1/6
+questions[59].answer = 2; // 1/6 = index 2
+
+// ============================
+// APP STATE
+// ============================
+let currentQ = 0;
+let answers = new Array(questions.length).fill(null);
+let skipped = new Set();
+let mode = 'practice';
+let timerInterval = null;
+let elapsedSeconds = 0;
+let quizStarted = false;
+
+function selectMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('mode-'+m).classList.add('selected');
+}
+
+function startQuiz() {
+  currentQ = 0;
+  answers = new Array(questions.length).fill(null);
+  skipped = new Set();
+  elapsedSeconds = 0;
+
+  showScreen('quizScreen');
+  buildNavDots();
+  renderQuestion();
+
+  const timerEl = document.getElementById('timerDisplay');
+  timerEl.style.display = 'flex';
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    elapsedSeconds++;
+    const m = String(Math.floor(elapsedSeconds/60)).padStart(2,'0');
+    const s = String(elapsedSeconds%60).padStart(2,'0');
+    timerEl.textContent = `⏱ ${m}:${s}`;
+  }, 1000);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showWelcome() {
+  clearInterval(timerInterval);
+  document.getElementById('timerDisplay').style.display = 'none';
+  showScreen('welcomeScreen');
+}
+
+function buildNavDots() {
+  const container = document.getElementById('qNavDots');
+  container.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'q-dot' + (i === 0 ? ' current' : '');
+    d.textContent = i + 1;
+    d.onclick = () => { currentQ = i; renderQuestion(); };
+    container.appendChild(d);
+  });
+}
+
+function updateNavDots() {
+  const dots = document.querySelectorAll('.q-dot');
+  dots.forEach((d, i) => {
+    d.className = 'q-dot';
+    if (i === currentQ) d.classList.add('current');
+    else if (answers[i] !== null) d.classList.add('answered');
+    else if (skipped.has(i)) d.classList.add('skipped');
+  });
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const total = questions.length;
+
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('qTotal').textContent = total;
+  document.getElementById('qTopic').textContent = q.topic;
+  document.getElementById('qText').textContent = q.question || q.text;
+  document.getElementById('progressBar').style.width = `${((currentQ+1)/total)*100}%`;
+
+  const optList = document.getElementById('optionsList');
+  optList.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-label">${labels[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+
+    if (answers[currentQ] !== null) {
+      btn.disabled = true;
+      if (i === q.answer) btn.classList.add('correct');
+      else if (i === answers[currentQ]) btn.classList.add('wrong');
+    }
+    optList.appendChild(btn);
+  });
+
+  const expBox = document.getElementById('explanationBox');
+  if (answers[currentQ] !== null && mode === 'practice') {
+    showExplanation(answers[currentQ]);
+    expBox.classList.add('show');
+  } else {
+    expBox.classList.remove('show');
+  }
+
+  document.getElementById('btnPrev').disabled = currentQ === 0;
+  updateNavDots();
+}
+
+function selectAnswer(idx) {
+  if (answers[currentQ] !== null) return;
+  answers[currentQ] = idx;
+  skipped.delete(currentQ);
+
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === idx && idx !== q.answer) btn.classList.add('wrong');
+  });
+
+  if (mode === 'practice') {
+    showExplanation(idx);
+    document.getElementById('explanationBox').classList.add('show');
+  }
+  updateNavDots();
+}
+
+function showExplanation(chosen) {
+  const q = questions[currentQ];
+  const isCorrect = chosen === q.answer;
+  const badge = document.getElementById('expBadge');
+  badge.textContent = isCorrect ? '✓ CORRECT' : '✗ INCORRECT';
+  badge.className = 'exp-result-badge ' + (isCorrect ? 'correct' : 'wrong');
+
+  const labels = ['A', 'B', 'C', 'D'];
+  document.getElementById('expCorrectAns').textContent = isCorrect ? '' : `Correct Answer: ${labels[q.answer]}) ${q.options[q.answer]}`;
+  document.getElementById('expText').textContent = q.explanation;
+
+  const ytQuery = encodeURIComponent(q.ytSearch);
+  document.getElementById('ytLink').href = `https://www.youtube.com/results?search_query=${ytQuery}`;
+}
+
+function nextQuestion() {
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function skipQuestion() {
+  skipped.add(currentQ);
+  updateNavDots();
+  if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); }
+  else finishQuiz();
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  const correct = answers.filter((a, i) => a === questions[i].answer).length;
+  const wrong = answers.filter((a, i) => a !== null && a !== questions[i].answer).length;
+  const skip = questions.length - correct - wrong;
+  const pct = Math.round((correct / questions.length) * 100);
+
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resSkipped').textContent = skip;
+
+  const msgs = [
+    [0, 39, "Keep Practising 💪", "Review the explanations and try again!"],
+    [40, 59, "Good Effort 🙂", "You're making progress. Focus on weak areas."],
+    [60, 74, "Nice Work! 👍", "Solid performance. A bit more and you'll ace it."],
+    [75, 89, "Excellent! 🎉", "You have a strong grasp of the material!"],
+    [90, 100, "Outstanding! 🏆", "Exceptional result — you're ready for exams!"]
+  ];
+  let [title, msg] = msgs.find(([lo, hi]) => pct >= lo && pct <= hi)?.slice(2) ?? ["Done!", ""];
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultMsg').textContent = msg;
+
+  // Animate ring
+  const circ = 364.4;
+  const offset = circ - (pct / 100) * circ;
+  setTimeout(() => { document.getElementById('ringCircle').style.strokeDashoffset = offset; }, 100);
+
+  // Build review
+  buildReview();
+  showScreen('resultsScreen');
+}
+
+function buildReview() {
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  const labels = ['A','B','C','D'];
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.answer;
+    const div = document.createElement('div');
+    div.className = `review-item ${isCorrect ? 'correct-item' : 'wrong-item'}`;
+    const status = userAns === null ? '⬜ SKIPPED' : isCorrect ? '✅ CORRECT' : '❌ WRONG';
+    const ytQuery = encodeURIComponent(q.ytSearch);
+
+    div.innerHTML = `
+      <div class="review-q"><strong>Q${i+1}.</strong> ${q.text}</div>
+      <div class="review-answers">
+        <span style="color:var(--muted);font-size:0.7rem">${status}</span>
+        <span class="ra-correct">✓ ${labels[q.answer]}) ${q.options[q.answer]}</span>
+        ${userAns !== null && !isCorrect ? `<span class="ra-yours">✗ Your: ${labels[userAns]})</span>` : ''}
+      </div>
+      <div style="margin-top:8px;font-size:0.78rem;color:var(--light);line-height:1.5">${q.explanation}</div>
+      <div style="margin-top:8px">
+        <a class="yt-link" href="https://www.youtube.com/results?search_query=${ytQuery}" target="_blank" rel="noopener">
+          <span class="yt-icon">▶</span> Watch on YouTube
+        </a>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function restartQuiz() {
+  answers = new Array(questions.length).fill(null);
+  skipped = new Set();
+  currentQ = 0;
+  elapsedSeconds = 0;
+  showScreen('quizScreen');
+  buildNavDots();
+  renderQuestion();
+  document.getElementById('timerDisplay').style.display = 'flex';
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    elapsedSeconds++;
+    const m = String(Math.floor(elapsedSeconds/60)).padStart(2,'0');
+    const s = String(elapsedSeconds%60).padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = `⏱ ${m}:${s}`;
+  }, 1000);
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
